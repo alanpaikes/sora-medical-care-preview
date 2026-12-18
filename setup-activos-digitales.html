@@ -510,12 +510,15 @@
   .preview-box strong { color: #FAF7F2; }
   .preview-actions {
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 18px;
     margin-top: 1.1rem;
   }
   .preview-btn {
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -547,6 +550,107 @@
     .preview-box { padding: 1.25rem 1.15rem 1.3rem; }
     .preview-title { font-size: 1.5rem; }
     .preview-btn { width: 100%; justify-content: center; }
+  }
+
+  /* ---- Enlace copiable de la preview ---- */
+  .preview-link-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  .preview-url-full {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .82rem;
+    color: #FAF7F2;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-sm);
+    padding: .45rem .7rem;
+    text-decoration: none;
+    user-select: all;
+    -webkit-user-select: all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .preview-url-full:hover { background: rgba(255, 255, 255, 0.14); text-decoration: underline; text-underline-offset: 3px; }
+  .preview-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: .45rem .8rem;
+    background: transparent;
+    color: rgba(250, 247, 242, 0.92);
+    border: 1px solid rgba(184, 159, 116, 0.8);
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .preview-copy:hover { background: rgba(184, 159, 116, 0.22); }
+  .preview-copy.copied { background: var(--gold); border-color: var(--gold); color: #232722; }
+  .preview-hint {
+    flex-basis: 100%;
+    margin: .2rem 0 0 !important;
+    font-size: .8rem !important;
+    color: rgba(250, 247, 242, 0.7);
+  }
+  .preview-btn, .preview-url-full, .preview-copy { position: relative; z-index: 1; pointer-events: auto; }
+
+  /* ---- Fase 2 ampliada ---- */
+  .phase2-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin: 1.6rem 0 .9rem;
+  }
+  .phase2-examples {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .phase2-examples li {
+    margin: 0;
+    padding: .95rem 1.1rem;
+    background: rgba(252, 251, 248, 0.72);
+    border: 1px solid rgba(35, 39, 34, 0.08);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: .93rem;
+    line-height: 1.6;
+  }
+  .phase2-examples li strong { display: block; margin-bottom: .15rem; }
+  .phase2-open {
+    font-size: .93rem;
+    color: var(--ink-body);
+    padding-left: 1rem;
+    border-left: 2px solid var(--olive);
+    margin-bottom: 1.2rem;
+  }
+  @media (min-width: 721px) {
+    .preview-url-full { white-space: nowrap; }
+  }
+  @media (max-width: 720px) {
+    .preview-link-row { flex-wrap: wrap; }
+    .preview-url-full { flex: 1 1 100%; }
+    .phase2-examples { grid-template-columns: 1fr; }
+    .preview-link-row { flex-basis: 100%; }
+    .preview-copy { width: 100%; justify-content: center; }
+  }
+  @media print {
+    .preview-copy, .preview-hint { display: none; }
+    .phase2-examples li { break-inside: avoid; }
   }
 </style>
 </head>
@@ -637,8 +741,12 @@
     <p>Preparamos una <strong>página de muestra totalmente ilustrativa</strong>, pensada únicamente para que puedan visualizar la estructura y el recorrido que proponemos para el sitio web de Sora Medical Care.</p>
     <p>Todavía <strong>no contamos con los colores corporativos ni con el logotipo definitivo</strong>, falta integrar información del proyecto y faltan las fotografías reales; además, también podemos incorporar videos. Por eso, el diseño, los colores y las imágenes que se ven en esta preview son solo de referencia y se ajustarán cuando contemos con la identidad y el material definitivos.</p>
     <div class="preview-actions">
-      <a class="preview-btn" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener">Ver preview de muestra <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="preview-url" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener">alanpaikes.github.io/<wbr>sora-medical-care-preview</a>
+      <a class="preview-btn" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener noreferrer">Ver preview de muestra <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="preview-link-row">
+        <a class="preview-url-full" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener noreferrer">https://alanpaikes.github.io/<wbr>sora-medical-care-preview/</a>
+        <button type="button" class="preview-copy" id="copyPreviewLink" data-url="https://alanpaikes.github.io/sora-medical-care-preview/">Copiar enlace</button>
+      </div>
+      <p class="preview-hint">Si el botón no abre la preview (por ejemplo, al ver este documento dentro de otra aplicación), copia el enlace y pégalo en tu navegador.</p>
     </div>
   </div>
 
@@ -815,17 +923,66 @@
 
 <section class="phase2">
   <h2>Fase 2 · Automatizaciones</h2>
-  <p>Una vez que el setup base esté funcionando, se pueden agregar flujos automáticos que se disparan con cada evento del calendario de citas:</p>
-  <ul>
+  <p>Una vez que el setup base esté funcionando, se pueden agregar automatizaciones: flujos que se ejecutan solos a partir de la información que se va captando de prospectos y pacientes (consultas, citas, tratamientos realizados y fechas de cada visita).</p>
+  <p>El objetivo es mantener una comunicación oportuna y personalizada con cada persona sin depender de trabajo manual: acompañar la relación con cada paciente a lo largo del tiempo, aumentar la recurrencia, reactivar contactos que dejaron de interactuar y generar venta cruzada ofreciendo servicios complementarios en el momento adecuado.</p>
+  <p class="phase2-sub">Algunos ejemplos de automatizaciones</p>
+  <ul class="phase2-examples">
     <li><strong>Confirmación inmediata:</strong> apenas se agenda la cita, el paciente recibe la confirmación.</li>
     <li><strong>Recordatorio 24 horas antes:</strong> reduce las ausencias y las cancelaciones de último momento.</li>
     <li><strong>Agradecimiento después de la cita:</strong> cierra la experiencia y es el momento ideal para pedir la reseña.</li>
+    <li><strong>Reactivación de clientes dormidos:</strong> retomar el contacto con pacientes o prospectos que llevan tiempo sin volver o sin interactuar con la clínica.</li>
+    <li><strong>Recordatorio por tiempo transcurrido desde la última sesión:</strong> avisos automáticos cuando pasaron X semanas o meses desde el último tratamiento, por ejemplo: «Hace X tiempo que te hiciste tu última sesión…».</li>
+    <li><strong>Envío de promociones y campañas puntuales:</strong> comunicar beneficios, paquetes o novedades a toda la base o a grupos específicos.</li>
+    <li><strong>Segmentación inteligente y tratamientos complementarios:</strong> sistemas que segmentan la base según las consultas o el historial de cada persona; por ejemplo, a quienes consultaron o tomaron el tratamiento X se les ofrece el tratamiento Y (venta cruzada).</li>
   </ul>
+  <p class="phase2-open">Estos son solo <strong>ejemplos ilustrativos, no un listado cerrado</strong>: los flujos se diseñan a medida según las necesidades de la clínica y se pueden ampliar con el tiempo.</p>
   <p>Se implementan con la API de WhatsApp Business y herramientas como Zapier, Make o las automatizaciones nativas del CRM.</p>
   <p class="note">La Fase 2 se cotiza por separado.</p>
 </section>
 
 </main>
 <footer class="doc-footer">Sora Medical Care · Puerto Escondido, Oaxaca</footer>
+
+<script>
+(function () {
+  var URL_PREVIEW = 'https://alanpaikes.github.io/sora-medical-care-preview/';
+  var links = document.querySelectorAll('.preview-btn, .preview-url-full');
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  // Dentro de un visor embebido que bloquea pestañas nuevas, abrir la preview en el mismo marco.
+  if (embedded) { links.forEach(function (a) { a.target = '_self'; }); }
+
+  var btn = document.getElementById('copyPreviewLink');
+  if (!btn) return;
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function feedback(ok) {
+    btn.textContent = ok ? 'Enlace copiado' : 'Copia el enlace manualmente';
+    btn.classList.toggle('copied', ok);
+    if (!ok) {
+      var el = document.querySelector('.preview-url-full');
+      var r = document.createRange(); r.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = 'Copiar enlace'; btn.classList.remove('copied'); }, 2200);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(URL_PREVIEW).then(function () { feedback(true); }, function () { feedback(fallbackCopy(URL_PREVIEW)); });
+    } else {
+      feedback(fallbackCopy(URL_PREVIEW));
+    }
+  });
+})();
+</script>
 </body>
 </html>
