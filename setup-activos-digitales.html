@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup de Activos Digitales · Sora Medical Care</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  main { max-width: 72ch; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+  .subtitle { color: #555; margin: 0 0 2rem; }
+  h2 { font-size: 1.45rem; line-height: 1.3; margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid #ddd; }
+  h3 { font-size: 1.1rem; margin: 1.75rem 0 .35rem; }
+  p { margin: 0 0 1rem; }
+  ol, ul { padding-left: 1.4rem; margin: 0 0 1rem; }
+  li { margin-bottom: .4rem; }
+  .items { list-style: none; padding: 0; counter-reset: item; }
+  .items > li { counter-increment: item; margin-bottom: 1.4rem; }
+  .items > li:last-child { margin-bottom: 0; }
+  .items > li > h3::before,
+  .items > li > h4::before { content: counter(item) ". "; color: #777; }
+  .items > li > h3,
+  .items > li > h4 { margin-top: 0; font-size: 1.07rem; margin-bottom: .3rem; }
+  .subgroup {
+    margin: 1.75rem 0 2rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+    border: 1px solid #e4e2da;
+    border-top: 3px solid #8a8f7b;
+    border-radius: 8px;
+    background: #fcfcfa;
+  }
+  .subgroup-head {
+    margin-bottom: 1.15rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid #e9e7e0;
+  }
+  .subgroup-label {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #5e6352;
+    margin-bottom: .2rem;
+  }
+  .subgroup-head h3 {
+    margin: 0 0 .35rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  .subgroup-head p {
+    margin: 0;
+    font-size: .95rem;
+    color: #4a4a46;
+  }
+  .subgroup .callout {
+    margin: 1.35rem 0 0;
+  }
+  .tag {
+    display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; border: 1px solid #999; border-radius: 4px;
+    padding: .05rem .4rem; margin-left: .4rem; vertical-align: middle; color: #444;
+  }
+  .tag-ok {
+    border-color: #5b7a5e; color: #2f5733; background: #eff6ef;
+  }
+  .callout {
+    margin: 0 0 2rem; padding: 1rem 1.2rem;
+    border-left: 3px solid #8a8f7b; background: #f8f7f3; border-radius: 0 6px 6px 0;
+    font-size: .96rem;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0 1.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .93rem;
+    line-height: 1.45;
+  }
+  table.cost-table th,
+  table.cost-table td {
+    text-align: left;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid #e2e2dd;
+    vertical-align: top;
+  }
+  table.cost-table thead th {
+    background: #f5f4ef;
+    color: #2b2b28;
+    font-weight: 600;
+    border-top: 1px solid #d8d7cf;
+    border-bottom: 2px solid #8a8f7b;
+  }
+  table.cost-table tbody tr.total-row td {
+    background: #f8f7f3;
+    font-weight: 600;
+    border-top: 1.5px solid #8a8f7b;
+    border-bottom: 1.5px solid #8a8f7b;
+  }
+  .muted { color: #555; font-size: .9rem; }
+  .infra-box {
+    margin: 1.25rem 0 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #e2e2dd;
+    border-radius: 8px;
+    background: #fbfbf9;
+  }
+  .infra-box h3 { margin-top: 0; }
+  .infra-box ul:last-child, .infra-box p:last-child { margin-bottom: 0; }
+  .phase2 {
+    margin-top: 3.5rem; padding: 1.5rem 1.5rem .75rem;
+    border: 2px dashed #999; border-radius: 8px; background: #f7f7f7;
+  }
+  .phase2 h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+  .note { font-size: .93rem; color: #444; border-left: 3px solid #ccc; padding-left: .9rem; }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    main { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.6rem; }
+    .subgroup { padding: 1rem 1rem 1.1rem; }
+    table.cost-table { font-size: .85rem; }
+    table.cost-table th, table.cost-table td { padding: .5rem .55rem; }
+    .phase2 { padding: 1.1rem 1rem .5rem; }
+  }
+  @media print {
+    body { font-size: 10.5pt; }
+    main { max-width: none; padding: 0; }
+    h2, .subgroup-head { break-after: avoid; }
+    .items > li, .infra-box, .table-wrap, .callout { break-inside: avoid; }
+    .subgroup { background: #fff; }
+    table.cost-table { font-size: 9.5pt; }
+    .phase2 { background: none; break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Setup de Activos Digitales</h1>
+<p class="subtitle">Sora Medical Care · Puerto Escondido · Cámara hiperbárica, medicina regenerativa y medical concierge</p>
+
+<p><strong>Sora Medical Care</strong> ya está constituida formalmente en México y la marca está en trámite ante el IMPI, pero todavía no tiene activos digitales propios. Este documento ordena todo lo que se necesita para empezar desde cero: cómo se va a ver y encontrar la clínica en internet, cómo van a llegar los pacientes —tanto residentes de Puerto Escondido como visitantes nacionales y extranjeros—, cómo se van a medir los resultados y cómo se van a atender esas consultas. Al final se detalla el estimado de costos fijos de infraestructura y la Fase 2, que se cotiza por separado.</p>
+
+<div class="callout">
+  <p><strong>Definición previa sobre MoviMED:</strong> dado que ya operan en Puerto Escondido bajo MoviMED, antes de crear fichas y perfiles conviene definir si Sora Medical Care convive con MoviMED o la reemplaza, para no duplicar información ni perder visibilidad ni reseñas ya construidas.</p>
+</div>
+
+<h2>Capítulo 1 · Identidad y presencia</h2>
+<p>Es la base: lo que hace que Sora Medical Care exista en internet, transmita calma y rigor médico, y genere confianza desde el primer contacto. Para que sea más fácil de leer, lo organizamos en tres bloques: la <strong>página web</strong>, los <strong>perfiles en plataformas y redes externas</strong>, y los <strong>canales de comunicación</strong>.</p>
+
+<section class="subgroup">
+  <div class="subgroup-head">
+    <span class="subgroup-label">Bloque 1.1</span>
+    <h3>Página web</h3>
+    <p>Todos los puntos de este bloque forman parte de la construcción y configuración de la página web de Sora Medical Care.</p>
+  </div>
+  <ol class="items">
+    <li>
+      <h4>Dominio <span class="tag tag-ok">.com disponible</span></h4>
+      <p>Es la dirección web de la clínica. Verificamos disponibilidad el 17 de diciembre de 2026: <strong><em>soramedicalcare.com</em> está disponible</strong> (confirmado vía registro oficial RDAP de Verisign) y <em>soramedicalcare.com.mx</em> no presenta registros DNS activos. Recomendamos asegurar primero <strong><em>soramedicalcare.com</em></strong> —ideal por el público internacional en Puerto Escondido, más económico al renovar y con privacidad WHOIS gratuita— y evaluar si también desean reservar el <em>.com.mx</em> como respaldo de marca.</p>
+    </li>
+    <li>
+      <h4>Landing page bilingüe (español e inglés) con formulario de contacto</h4>
+      <p>Es una página web clara y ordenada que presenta los tres servicios —cámara hiperbárica, medicina regenerativa y <em>medical concierge</em>— con un tono ético y humano (sin prometer curaciones) y permite dejar datos de consulta. Al apuntar a residentes y visitantes extranjeros en Puerto Escondido, conviene resolverla en español e inglés desde el inicio.</p>
+    </li>
+    <li>
+      <h4>Botón de WhatsApp</h4>
+      <p>Es un botón en la web que abre una conversación directa con la clínica. En México es el canal más usado y reduce mucho la barrera para consultar, tanto para residentes como para viajeros que necesitan orientación rápida.</p>
+    </li>
+    <li>
+      <h4>Aviso de privacidad</h4>
+      <p>Es el texto que exige la ley mexicana de protección de datos personales cuando se recaban datos de pacientes. Es obligatorio y, además, da tranquilidad a quien completa el formulario.</p>
+    </li>
+    <li>
+      <h4>Banner de cookies</h4>
+      <p>Es el aviso que aparece al entrar a la web para informar que se usan cookies de medición. Es una buena práctica legal y es necesario para medir bien las visitas y los anuncios.</p>
+    </li>
+    <li>
+      <h4>Ficha técnica de la cámara</h4>
+      <p>Es una página dedicada a la cámara hiperbárica (<strong>Osail YF-2003</strong>): qué modelo es, cómo funciona, en qué casos se evalúa su uso según evidencia médica y qué puede esperar el paciente. Se trabaja con SEO en español e inglés por modelo de cámara y por padecimiento, para aparecer cuando alguien busca ese equipo o un tratamiento puntual.</p>
+    </li>
+    <li>
+      <h4>SEO técnico (español e inglés)</h4>
+      <p>Son los ajustes internos de la propia página web (velocidad de carga, estructura bilingüe, versión para celular, títulos y descripciones orientados a Puerto Escondido) para que Google la entienda bien y la muestre en búsquedas en ambos idiomas.</p>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>Fotografías reales en el sitio web:</strong> la idea es que <strong>todas las fotografías que se presenten en la web sean fotografías reales</strong> —de las instalaciones de Sora Medical Care en Puerto Escondido, de la cámara hiperbárica <strong>Osail YF-2003</strong> y del equipo médico— para brindar la cercanía, calidez y confianza que los pacientes necesitan. Las imágenes ilustrativas incluidas en la vista previa inicial de la landing funcionan únicamente como referencia temporal mientras se toman y cargan las fotografías reales definitivas.</p>
+  </div>
+</section>
+
+<section class="subgroup">
+  <div class="subgroup-head">
+    <span class="subgroup-label">Bloque 1.2</span>
+    <h3>Presencia en plataformas y redes externas</h3>
+    <p>Perfiles públicos de la clínica en buscadores, asistentes de inteligencia artificial y redes sociales para que los pacientes la encuentren y conozcan antes de escribir.</p>
+  </div>
+  <ol class="items">
+    <li>
+      <h4>Google Business Profile</h4>
+      <p>Es la ficha de la clínica en Google Maps y en el buscador, con ubicación en Puerto Escondido, horarios, teléfono, servicios y reseñas. Es clave para quienes buscan atención médica o cámara hiperbárica cerca; aquí se aplica la definición de cómo se vincula con la ficha existente de MoviMED.</p>
+    </li>
+    <li>
+      <h4>Alta del negocio en ChatGPT</h4>
+      <p>Cada vez más personas —especialmente visitantes extranjeros— preguntan a ChatGPT en lugar de buscar en Google. Dar de alta el negocio ayuda a que Sora Medical Care aparezca en sus respuestas y recomendaciones locales.</p>
+    </li>
+    <li>
+      <h4>Instagram</h4>
+      <p>Es la vitrina visual de la clínica: muestra las instalaciones, la cámara hiperbárica, al equipo médico y contenido educativo con el tono sereno de la marca. Muchos pacientes revisan el perfil antes de decidirse a consultar.</p>
+    </li>
+    <li>
+      <h4>Facebook</h4>
+      <p>Sigue siendo muy usado en México, sobre todo por un público adulto y comunidades locales de Puerto Escondido. Además, la página de Facebook es necesaria para publicar anuncios en Meta.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="subgroup">
+  <div class="subgroup-head">
+    <span class="subgroup-label">Bloque 1.3</span>
+    <h3>Canales de comunicación</h3>
+    <p>Los canales formales desde los que la clínica atiende consultas y se comunica con pacientes, aseguradoras y proveedores.</p>
+  </div>
+  <ol class="items">
+    <li>
+      <h4>WhatsApp Business</h4>
+      <p>Es la versión de WhatsApp para empresas: permite configurar perfil con horarios, mensajes de bienvenida y respuestas rápidas en español e inglés, y etiquetas para ordenar consultas por servicio.</p>
+    </li>
+    <li>
+      <h4>Correos corporativos con el dominio</h4>
+      <p>Son direcciones como <em>contacto@soramedicalcare.com</em> o <em>direccion@soramedicalcare.com</em>. Transmiten seriedad y evitan usar cuentas personales para hablar con pacientes, aseguradoras y proveedores. Se pueden gestionar directamente desde Hostinger (con 2 buzones incluidos el primer año) o vincular a Google Workspace si prefieren trabajar sobre Gmail.</p>
+    </li>
+  </ol>
+</section>
+
+<h2>Capítulo 2 · Captación y análisis de datos</h2>
+<p>En esta etapa se activan los canales para atraer pacientes nuevos —locales y extranjeros— y, al mismo tiempo, se instalan las herramientas de medición que registran, guardan y analizan toda la información de lo que sucede en internet: con qué búsquedas encuentran la clínica, desde qué canales llegan, en qué idioma navegan y qué acciones terminan en consulta. Tener todos esos datos ordenados desde el primer día permite evaluar qué funciona mejor y optimizar de forma continua el rendimiento en línea del negocio.</p>
+
+<ol class="items">
+  <li>
+    <h3>Google Search Console</h3>
+    <p>Es una herramienta gratuita de Google que registra y muestra con qué búsquedas aparece la web, qué páginas reciben más clics y si existe algún error técnico que impida posicionarla bien.</p>
+  </li>
+  <li>
+    <h3>Google Analytics</h3>
+    <p>Guarda y analiza cuántas personas visitan la web, de dónde llegan, en qué idioma navegan y qué acciones completan (como escribir por WhatsApp o enviar el formulario). Es la base para saber qué funciona y dónde conviene invertir.</p>
+  </li>
+  <li>
+    <h3>Meta Business Manager con Pixel</h3>
+    <p>Business Manager es el panel que centraliza Instagram, Facebook y los anuncios de Meta. El Pixel es un código en la web que registra qué personas llegan desde los anuncios y quiénes dejan sus datos, para analizar resultados y mejorar las campañas.</p>
+  </li>
+  <li>
+    <h3>Google Ads</h3>
+    <p>Son los anuncios que aparecen en Google cuando alguien busca «cámara hiperbárica», «hyperbaric chamber Puerto Escondido», medicina regenerativa o <em>medical concierge</em>. Permite llegar a personas con necesidad inmediata, cuidando siempre las políticas de publicidad médica (sin prometer curaciones).</p>
+  </li>
+  <li>
+    <h3>Sistema de reseñas</h3>
+    <p>Las reseñas en Google son de lo que más pesa a la hora de elegir una clínica. La idea es pedirlas de forma ordenada:</p>
+    <ul>
+      <li>Un código QR en la clínica que lleva directo a dejar una reseña en Google.</li>
+      <li>Un mensaje de WhatsApp después de cada sesión con un link corto para dejar la reseña.</li>
+      <li>Alertas para responder rápido cada reseña nueva, sea buena o mala.</li>
+    </ul>
+    <p>Conviene empezar de forma manual y automatizarlo más adelante, cuando el proceso ya esté probado.</p>
+  </li>
+</ol>
+
+<h2>Capítulo 3 · Operación</h2>
+<p>Es cómo se atienden las consultas que llegan, para que ningún paciente potencial quede sin respuesta y se mantenga la cercanía que propone la marca.</p>
+
+<ol class="items">
+  <li>
+    <h3>CRM liviano para leads</h3>
+    <p>Es una bandeja ordenada donde caen todas las consultas (web, WhatsApp, redes) con su estado (nueva, contactada, agendada), el servicio de interés y el idioma del paciente. En esta etapa no lleva automatizaciones; solo ordena. Se puede desarrollar a medida con herramientas como Codex, Grok o Claude.</p>
+  </li>
+  <li>
+    <h3>Quién responde y en qué horario</h3>
+    <p>Hay que definir qué persona atiende las consultas, en qué horarios y cómo se cubren las consultas en español e inglés. Responder rápido y con claridad es lo que más influye en que una consulta se convierta en cita.</p>
+  </li>
+</ol>
+
+<h2>Estimado de costos de infraestructura (dominio, hosting y servicios asociados)</h2>
+<p>Estos son los costos fijos estimados de terceros para mantener online el sitio y los correos de Sora Medical Care. Se pagan directo al proveedor y se presentan como guía para planificar el presupuesto del Año 1, Año 2 y la renovación anual.</p>
+
+<div class="callout">
+  <p><strong>Disponibilidad verificada (17/12/2026):</strong> <strong><em>soramedicalcare.com</em></strong> está <strong>disponible</strong> para registro inmediato (RDAP Verisign + DNS). <em>soramedicalcare.com.mx</em> tampoco registra DNS activos (conviene confirmarlo en el carrito si se desea agregar como respaldo). Conviene priorizar el <strong>.com</strong>: es más económico al renovar (MXN 329.99/año frente a MXN 612.99/año del .com.mx en Hostinger) e incluye privacidad WHOIS gratis.</p>
+</div>
+
+<h3>Estructura recomendada en Hostinger (plan Premium + .com + 2 buzones + bilingüe nativo)</h3>
+<p>Recomendamos <strong>Hostinger</strong> (plan <strong>Premium</strong>: hasta 3 sitios, 20 GB SSD, SSL ilimitado, respaldos semanales, dominio <em>.com</em> gratis el 1.er año y 2 buzones de correo gratis el 1.er año) por su estabilidad, buena velocidad y transparencia en renovaciones.</p>
+
+<div class="table-wrap">
+  <table class="cost-table">
+    <thead>
+      <tr>
+        <th>Concepto</th>
+        <th>Contratación a 1 año (12 meses)</th>
+        <th>Contratación a 2 años (24 meses)</th>
+        <th>Renovación anual fija (Año 3+)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hosting Web Premium</strong><br><span class="muted">20 GB SSD, SSL, backups semanales</span></td>
+        <td>~$43 USD (~MXN 860)<br><span class="muted">~$3.59 USD/mes promo</span></td>
+        <td>~$86 USD (~MXN 1,720)<br><span class="muted">~$3.59 USD/mes por 24 meses</span></td>
+        <td>MXN 1,799.88 / año<br><span class="muted">MXN 149.99/mes (~$132 USD/año)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Dominio <em>soramedicalcare.com</em></strong><br><span class="muted">Con privacidad WHOIS gratis</span></td>
+        <td>MXN 0 (gratis Año 1)<br><span class="muted">Incluido en hosting anual</span></td>
+        <td>Año 1: MXN 0 · Año 2: MXN 329.99<br><span class="muted">Renovación anual del .com</span></td>
+        <td>MXN 329.99 / año<br><span class="muted">Opcional .com.mx: MXN 612.99/año</span></td>
+      </tr>
+      <tr>
+        <td><strong>Correos corporativos (2 buzones)</strong><br><span class="muted">Hostinger Mail · Starter (5 GB c/u)</span></td>
+        <td>MXN 0 (gratis Año 1)<br><span class="muted">2 buzones incluidos 1.er año</span></td>
+        <td>Año 1: MXN 0 · Año 2: MXN 503.76<br><span class="muted">2 buzones a MXN 20.99/mes c/u</span></td>
+        <td>MXN 503.76 / año<br><span class="muted">Standard 20 GB: MXN 839.76/año</span></td>
+      </tr>
+      <tr>
+        <td><strong>Sitio bilingüe ES / EN</strong><br><span class="muted">Rutas nativas /es y /en + hreflang</span></td>
+        <td>MXN 0 / mes<br><span class="muted">Incluido en el código</span></td>
+        <td>MXN 0 / mes<br><span class="muted">Sin suscripciones mensuales</span></td>
+        <td>MXN 0 / año<br><span class="muted">Control total de terminología médica</span></td>
+      </tr>
+      <tr class="total-row">
+        <td>Total estimado del período</td>
+        <td>Año 1: ~MXN 860 (~$43 USD)<br><span class="muted">Año 2 (renovando): ~MXN 2,634</span></td>
+        <td>2 años totales: ~MXN 2,554<br><span class="muted">Pago inicial ~MXN 1,720 + MXN 834 en Año 2</span></td>
+        <td>~MXN 2,634 / año<br><span class="muted">≈ MXN 220/mes (sin IVA)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="muted"><strong>Tip de ahorro en Hostinger México:</strong> si prefieren congelar el precio promocional por más tiempo, Hostinger MX ofrece hoy el plan <strong>Premium a 48 meses por MXN 1,775.52 totales</strong> (MXN 36.99/mes, pago único o hasta 12 meses sin intereses), manteniendo dominio y 2 buzones gratis el 1.er año. En correos de pago desde el inicio, los planes promocionales de Hostinger Mail a 48 meses bajan a MXN 8.99/mes (Starter 5 GB) o MXN 17.99/mes (Standard 20 GB con IA) por buzón.</p>
+
+<p class="muted"><strong>Referencia comparativa — GoDaddy México:</strong> aunque publica precios de introducción bajos el 1.er año (hosting Economy desde ~MXN 29/mes y dominio <em>.com</em> desde ~MXN 150), sus renovaciones son más altas (hosting ~MXN 120/mes ≈ MXN 1,440/año y dominio <em>.com</em> ~MXN 480/año) y suele cobrar aparte privacidad WHOIS (~MXN 120/año), copias de seguridad automáticas y correo profesional tras un período de prueba corto. Por eso recomendamos Hostinger.</p>
+
+<div class="infra-box">
+  <h3>Otros servicios vinculados a la web, traducción y almacenamiento</h3>
+  <ul>
+    <li><strong>Qué ya viene incluido sin costo extra en el hosting:</strong> certificado <strong>SSL</strong> (HTTPS) ilimitado, <strong>almacenamiento</strong> de archivos, fotos, ficha técnica y base de datos del sitio (20 GB SSD), <strong>copias de seguridad</strong> automáticas semanales y privacidad WHOIS del dominio <em>.com</em>.</li>
+    <li><strong>Almacenamiento de consultas (leads):</strong> en Fase 1 los envíos del formulario se guardan en la propia base de datos del hosting o se envían directo a Google Sheets y al correo corporativo sin pagar plataformas externas. Solo si más adelante suman un CRM de pago o la API de WhatsApp Business (Fase 2) habría costo adicional de esa herramienta.</li>
+    <li><strong>Correos corporativos — alternativa en Gmail (Google Workspace):</strong> si prefieren trabajar con la interfaz nativa de Gmail, Drive y Meet bajo <em>@soramedicalcare.com</em>, <strong>Google Workspace Business Starter</strong> (30 GB/usuario + Gemini) cuesta <strong>$7.00 USD/usuario/mes</strong> en compromiso anual ($84 USD/usuario/año ≈ MXN 1,680/año por buzón; con promo actual de 50% OFF los primeros 3 meses a $3.50 USD/mes).</li>
+    <li><strong>Traducción / sitio bilingüe (ES/EN):</strong>
+      <ul>
+        <li><strong>Opción recomendada ($0/mes):</strong> desarrollar las versiones en español e inglés directamente en el código del sitio (rutas nativas <code>/es</code> y <code>/en</code> con etiquetas <code>hreflang</code>). Para una landing + ficha técnica elimina gastos mensuales, carga más rápido, posiciona mejor en Google y asegura control total sobre la terminología médica y el tono ético.</li>
+        <li><strong>Alternativa de referencia (Weglot Starter):</strong> solo si eligieran un CMS autogestionado como WordPress con traducción automática mensual. El plan de pago más económico de Weglot (<strong>Starter</strong>: hasta 10,000 palabras, 1 idioma adicional) cuesta <strong>€15/mes ($17 USD/mes)</strong> en modalidad mensual, o <strong>€150/año ($170 USD/año)</strong> en pago anual (más IVA).</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<p class="note"><strong>Nota de vigencia:</strong> precios de referencia verificados en diciembre de 2026 (Hostinger MX/US, GoDaddy MX, Google Workspace MX y Weglot). Los importes no incluyen IVA y las tarifas promocionales de primer período pueden variar al momento de contratar. Conversión referencial usada para totales: ~$20 MXN por USD.</p>
+
+<section class="phase2">
+  <h2>Fase 2 · Automatizaciones</h2>
+  <p>Una vez que el setup base esté funcionando, se pueden agregar flujos automáticos que se disparan con cada evento del calendario de citas:</p>
+  <ul>
+    <li><strong>Confirmación inmediata:</strong> apenas se agenda la cita, el paciente recibe la confirmación.</li>
+    <li><strong>Recordatorio 24 horas antes:</strong> reduce las ausencias y las cancelaciones de último momento.</li>
+    <li><strong>Agradecimiento después de la cita:</strong> cierra la experiencia y es el momento ideal para pedir la reseña.</li>
+  </ul>
+  <p>Se implementan con la API de WhatsApp Business y herramientas como Zapier, Make o las automatizaciones nativas del CRM.</p>
+  <p class="note">La Fase 2 se cotiza por separado.</p>
+</section>
+
+</main>
+</body>
+</html>
