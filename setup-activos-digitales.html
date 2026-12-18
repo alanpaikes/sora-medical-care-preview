@@ -476,6 +476,78 @@
     table.cost-table tbody tr.total-row td:first-child { background: var(--olive-dark); }
     table.cost-table tbody tr.total-row td { background: var(--sand); border-top: none; }
   }
+
+  /* ---- Bloque preview de muestra (Bloque 1.1) ---- */
+  .preview-box {
+    margin: 1.6rem 0 0;
+    padding: 1.5rem 1.6rem 1.55rem;
+    background: var(--olive);
+    color: rgba(250, 247, 242, 0.9);
+    border-radius: var(--radius-md);
+    border-top: 3px solid var(--gold);
+  }
+  .preview-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #E3D3B4;
+    margin-bottom: .45rem;
+  }
+  .preview-label::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+  .preview-title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #FAF7F2;
+    margin: 0 0 .6rem;
+  }
+  .preview-box p { margin: 0 0 .8rem; font-size: .95rem; }
+  .preview-box strong { color: #FAF7F2; }
+  .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 1.1rem;
+  }
+  .preview-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 22px;
+    background: #FAF7F2;
+    color: var(--ink);
+    border: 1px solid #FAF7F2;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .preview-btn:hover { background: #fff; transform: translateY(-1px); }
+  .preview-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .preview-url {
+    font-size: .82rem;
+    color: rgba(250, 247, 242, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: break-word;
+  }
+  .preview-url:hover { color: #FAF7F2; }
+  .subgroup .preview-box + .callout { margin-top: 1.1rem; }
+
+  @media (max-width: 720px) {
+    .preview-box { padding: 1.25rem 1.15rem 1.3rem; }
+    .preview-title { font-size: 1.5rem; }
+    .preview-btn { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -558,6 +630,17 @@
       <p>Son los ajustes internos de la propia página web (velocidad de carga, estructura bilingüe, versión para celular, títulos y descripciones orientados a Puerto Escondido) para que Google la entienda bien y la muestre en búsquedas en ambos idiomas.</p>
     </li>
   </ol>
+
+  <div class="preview-box">
+    <span class="preview-label">Vista previa de muestra</span>
+    <p class="preview-title">Preview de la landing page</p>
+    <p>Preparamos una <strong>página de muestra totalmente ilustrativa</strong>, pensada únicamente para que puedan visualizar la estructura y el recorrido que proponemos para el sitio web de Sora Medical Care.</p>
+    <p>Todavía <strong>no contamos con los colores corporativos ni con el logotipo definitivo</strong>, falta integrar información del proyecto y faltan las fotografías reales; además, también podemos incorporar videos. Por eso, el diseño, los colores y las imágenes que se ven en esta preview son solo de referencia y se ajustarán cuando contemos con la identidad y el material definitivos.</p>
+    <div class="preview-actions">
+      <a class="preview-btn" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener">Ver preview de muestra <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="preview-url" href="https://alanpaikes.github.io/sora-medical-care-preview/" target="_blank" rel="noopener">alanpaikes.github.io/<wbr>sora-medical-care-preview</a>
+    </div>
+  </div>
 
   <div class="callout">
     <p><strong>Fotografías reales en el sitio web:</strong> la idea es que <strong>todas las fotografías que se presenten en la web sean fotografías reales</strong> —de las instalaciones de Sora Medical Care en Puerto Escondido, de la cámara hiperbárica <strong>Osail YF-2003</strong> y del equipo médico— para brindar la cercanía, calidez y confianza que los pacientes necesitan. Las imágenes ilustrativas incluidas en la vista previa inicial de la landing funcionan únicamente como referencia temporal mientras se toman y cargan las fotografías reales definitivas.</p>
