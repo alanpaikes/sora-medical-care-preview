@@ -4,154 +4,514 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setup de Activos Digitales · Sora Medical Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
+  :root {
+    color-scheme: light;
+    --ivory: #FAF7F2;
+    --cream: #FCFBF8;
+    --sand: #EFE7DC;
+    --sand-deep: #E5DACB;
+    --olive: #6E7B68;
+    --olive-dark: #566251;
+    --olive-soft: #E9EDE6;
+    --slate-blue: #5B7387;
+    --slate-soft: #EBF0F4;
+    --gold: #B89F74;
+    --gold-dark: #8F7A53;
+    --ink: #232722;
+    --ink-body: #464C44;
+    --ink-muted: #6E746B;
+    --border: rgba(35, 39, 34, 0.11);
+    --border-light: rgba(255, 255, 255, 0.24);
+    --radius-sm: 4px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-soft: 0 18px 45px rgba(35, 39, 34, 0.08);
+    --shadow-card: 0 8px 28px rgba(35, 39, 34, 0.06);
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #1a1a1a;
-    background: #fff;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-body);
+    background: var(--ivory);
+    overflow-x: hidden;
   }
-  main { max-width: 72ch; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
-  .subtitle { color: #555; margin: 0 0 2rem; }
-  h2 { font-size: 1.45rem; line-height: 1.3; margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid #ddd; }
-  h3 { font-size: 1.1rem; margin: 1.75rem 0 .35rem; }
+  strong { color: var(--ink); font-weight: 600; }
+  em { font-style: italic; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: var(--sand);
+    color: var(--olive-dark);
+    padding: .05em .4em;
+    border-radius: 3px;
+  }
+
+  /* ---- Encabezado de marca (igual que la landing) ---- */
+  .doc-topbar {
+    background: var(--olive);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 9px 16px;
+    font-weight: 500;
+  }
+  .doc-header {
+    background: rgba(250, 247, 242, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 34px; height: 34px; display: block; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .doc-header-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ---- Portada editorial ---- */
+  .doc-cover {
+    background: linear-gradient(180deg, var(--sand) 0%, #F3ECE2 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 68px 28px 60px;
+  }
+  .doc-cover-inner { max-width: 880px; margin: 0 auto; }
+  .doc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive-dark);
+    margin-bottom: 16px;
+  }
+  .doc-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 44px 28px 88px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 66px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin: 0 0 16px;
+  }
+  .subtitle {
+    font-size: 15.5px;
+    font-weight: 300;
+    color: var(--ink-body);
+    margin: 0;
+    letter-spacing: 0.01em;
+    max-width: 640px;
+  }
+
   p { margin: 0 0 1rem; }
-  ol, ul { padding-left: 1.4rem; margin: 0 0 1rem; }
-  li { margin-bottom: .4rem; }
-  .items { list-style: none; padding: 0; counter-reset: item; }
-  .items > li { counter-increment: item; margin-bottom: 1.4rem; }
-  .items > li:last-child { margin-bottom: 0; }
-  .items > li > h3::before,
-  .items > li > h4::before { content: counter(item) ". "; color: #777; }
+  ol, ul { padding-left: 1.3rem; margin: 0 0 1rem; }
+  li { margin-bottom: .45rem; }
+  li::marker { color: var(--olive); }
+
+  /* ---- Títulos de capítulo ---- */
+  main > h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.6vw, 40px);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    margin: 72px 0 18px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  main > h2::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 0;
+    width: 56px; height: 2px;
+    background: var(--gold);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.9rem 0 .4rem;
+    line-height: 1.4;
+  }
+
+  /* ---- Listas numeradas de ítems ---- */
+  .items { list-style: none; padding: 0; counter-reset: item; margin-top: 1.4rem; }
+  .items > li {
+    counter-increment: item;
+    position: relative;
+    padding: 0 0 1.35rem 3.1rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(35, 39, 34, 0.07);
+  }
+  .items > li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .items > li::before {
+    content: counter(item, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 1px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--olive-soft);
+    color: var(--olive-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    display: flex; align-items: center; justify-content: center;
+  }
   .items > li > h3,
-  .items > li > h4 { margin-top: 0; font-size: 1.07rem; margin-bottom: .3rem; }
+  .items > li > h4 {
+    margin: 0 0 .35rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+    padding-top: 6px;
+  }
+  .items > li > p:last-child,
+  .items > li > ul:last-child { margin-bottom: 0; }
+  .items ul { margin-top: .5rem; }
+
+  /* ---- Bloques 1.1 / 1.2 / 1.3 ---- */
   .subgroup {
-    margin: 1.75rem 0 2rem;
-    padding: 1.25rem 1.35rem 1.35rem;
-    border: 1px solid #e4e2da;
-    border-top: 3px solid #8a8f7b;
-    border-radius: 8px;
-    background: #fcfcfa;
+    margin: 2rem 0 2.25rem;
+    padding: 2rem 2.1rem 2.1rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--olive);
+    border-radius: var(--radius-md);
+    background: var(--cream);
+    box-shadow: var(--shadow-card);
   }
   .subgroup-head {
-    margin-bottom: 1.15rem;
-    padding-bottom: .75rem;
-    border-bottom: 1px solid #e9e7e0;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border);
   }
   .subgroup-label {
     display: inline-block;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .07em;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .18em;
     text-transform: uppercase;
-    color: #5e6352;
-    margin-bottom: .2rem;
+    color: var(--gold-dark);
+    margin-bottom: .35rem;
   }
   .subgroup-head h3 {
-    margin: 0 0 .35rem;
-    font-size: 1.2rem;
-    line-height: 1.3;
+    font-family: var(--serif);
+    margin: 0 0 .4rem;
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
   }
   .subgroup-head p {
     margin: 0;
     font-size: .95rem;
-    color: #4a4a46;
+    color: var(--ink-muted);
   }
-  .subgroup .callout {
-    margin: 1.35rem 0 0;
-  }
+  .subgroup .callout { margin: 1.6rem 0 0; }
+
+  /* ---- Etiquetas ---- */
   .tag {
-    display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase; border: 1px solid #999; border-radius: 4px;
-    padding: .05rem .4rem; margin-left: .4rem; vertical-align: middle; color: #444;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .2rem .65rem;
+    margin-left: .45rem;
+    vertical-align: middle;
+    color: var(--ink-body);
+    background: var(--cream);
   }
   .tag-ok {
-    border-color: #5b7a5e; color: #2f5733; background: #eff6ef;
+    border-color: rgba(110, 123, 104, 0.45);
+    color: var(--olive-dark);
+    background: var(--olive-soft);
   }
+
+  /* ---- Destacados ---- */
   .callout {
-    margin: 0 0 2rem; padding: 1rem 1.2rem;
-    border-left: 3px solid #8a8f7b; background: #f8f7f3; border-radius: 0 6px 6px 0;
-    font-size: .96rem;
+    margin: 0 0 2rem;
+    padding: 1.15rem 1.4rem;
+    border: 1px solid rgba(184, 159, 116, 0.32);
+    border-left: 3px solid var(--gold);
+    background: var(--sand);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: .95rem;
+    color: var(--ink-body);
   }
   .callout p:last-child { margin-bottom: 0; }
+  .subgroup .callout {
+    background: var(--ivory);
+    border-color: rgba(110, 123, 104, 0.28);
+    border-left-color: var(--olive);
+  }
+
+  /* ---- Tabla de costos ---- */
   .table-wrap {
     width: 100%;
     overflow-x: auto;
-    margin: 1rem 0 1.4rem;
+    margin: 1.25rem 0 1.5rem;
     -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--cream);
+    box-shadow: var(--shadow-card);
   }
   table.cost-table {
     width: 100%;
+    min-width: 680px;
     border-collapse: collapse;
-    font-size: .93rem;
-    line-height: 1.45;
+    font-size: .9rem;
+    line-height: 1.5;
   }
   table.cost-table th,
   table.cost-table td {
     text-align: left;
-    padding: .65rem .75rem;
-    border-bottom: 1px solid #e2e2dd;
+    padding: .85rem .95rem;
+    border-bottom: 1px solid var(--border);
     vertical-align: top;
   }
   table.cost-table thead th {
-    background: #f5f4ef;
-    color: #2b2b28;
+    background: var(--olive);
+    color: #FAF7F2;
     font-weight: 600;
-    border-top: 1px solid #d8d7cf;
-    border-bottom: 2px solid #8a8f7b;
+    font-size: .8rem;
+    letter-spacing: .04em;
+    border-bottom: none;
   }
+  table.cost-table tbody tr:last-child td { border-bottom: none; }
   table.cost-table tbody tr.total-row td {
-    background: #f8f7f3;
+    background: var(--sand);
     font-weight: 600;
-    border-top: 1.5px solid #8a8f7b;
-    border-bottom: 1.5px solid #8a8f7b;
+    color: var(--ink);
+    border-top: 2px solid var(--gold);
   }
-  .muted { color: #555; font-size: .9rem; }
+  .muted { color: var(--ink-muted); font-size: .88rem; }
+  .muted strong { color: var(--ink-body); }
+
   .infra-box {
-    margin: 1.25rem 0 1.5rem;
-    padding: 1rem 1.2rem;
-    border: 1px solid #e2e2dd;
-    border-radius: 8px;
-    background: #fbfbf9;
+    margin: 1.5rem 0 1.75rem;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--cream);
+    box-shadow: var(--shadow-card);
   }
-  .infra-box h3 { margin-top: 0; }
+  .infra-box h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: .8rem;
+  }
   .infra-box ul:last-child, .infra-box p:last-child { margin-bottom: 0; }
+
+  .note {
+    font-size: .9rem;
+    color: var(--ink-muted);
+    border-left: 2px solid var(--sand-deep);
+    padding-left: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ---- Fase 2 ---- */
   .phase2 {
-    margin-top: 3.5rem; padding: 1.5rem 1.5rem .75rem;
-    border: 2px dashed #999; border-radius: 8px; background: #f7f7f7;
+    margin-top: 4rem;
+    padding: 2.2rem 2.2rem 1.4rem;
+    border: 1px dashed rgba(184, 159, 116, 0.75);
+    border-radius: var(--radius-lg);
+    background: var(--sand);
   }
-  .phase2 h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; }
-  .note { font-size: .93rem; color: #444; border-left: 3px solid #ccc; padding-left: .9rem; }
-  @media (max-width: 560px) {
-    body { font-size: 16px; }
-    main { padding: 2rem 1rem 3rem; }
-    h1 { font-size: 1.6rem; }
-    .subgroup { padding: 1rem 1rem 1.1rem; }
-    table.cost-table { font-size: .85rem; }
-    table.cost-table th, table.cost-table td { padding: .5rem .55rem; }
-    .phase2 { padding: 1.1rem 1rem .5rem; }
+  .phase2 h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.2vw, 36px);
+    font-weight: 500;
+    line-height: 1.16;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    border: none;
+    padding: 0;
   }
+  .phase2 .note { border-left-color: var(--gold); color: var(--ink-body); margin-top: 1rem; }
+
+  /* ---- Pie ---- */
+  .doc-footer {
+    background: var(--olive);
+    color: rgba(250, 247, 242, 0.88);
+    text-align: center;
+    padding: 26px 20px;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .doc-header-inner { height: 66px; padding: 0 20px; }
+    .doc-header-label { display: none; }
+    .doc-cover { padding: 44px 20px 40px; }
+    main { padding: 32px 20px 64px; }
+    main > h2 { margin-top: 56px; }
+    .subgroup { padding: 1.4rem 1.15rem 1.5rem; }
+    .subgroup-head h3 { font-size: 1.6rem; }
+    .items > li { padding-left: 2.7rem; }
+    .items > li::before { width: 32px; height: 32px; font-size: 12px; }
+    .callout { padding: 1rem 1.1rem; }
+    .infra-box { padding: 1.2rem 1.1rem; }
+    .phase2 { padding: 1.6rem 1.2rem .9rem; }
+    table.cost-table { font-size: .84rem; }
+    table.cost-table th, table.cost-table td { padding: .65rem .7rem; }
+  }
+
   @media print {
-    body { font-size: 10.5pt; }
-    main { max-width: none; padding: 0; }
-    h2, .subgroup-head { break-after: avoid; }
-    .items > li, .infra-box, .table-wrap, .callout { break-inside: avoid; }
-    .subgroup { background: #fff; }
-    table.cost-table { font-size: 9.5pt; }
-    .phase2 { background: none; break-before: page; }
+    @page { margin: 16mm 14mm; }
+    body { font-size: 10.5pt; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .doc-header-inner { height: auto; padding: 0 0 10px; }
+    .doc-cover { padding: 26px 0 24px; }
+    main { max-width: none; padding: 18px 0 0; }
+    main > h2 { margin-top: 40px; break-after: avoid; }
+    h3, h4, .subgroup-head { break-after: avoid; }
+    .items > li, .infra-box, .callout, tr { break-inside: avoid; }
+    .subgroup { box-shadow: none; }
+    .table-wrap { overflow: visible; box-shadow: none; }
+    table.cost-table { min-width: 0; font-size: 8.8pt; }
+    .phase2 { break-before: page; }
+    a { text-decoration: none; }
+  }
+
+  /* ---- Tabla de costos en celular: cada fila como tarjeta, sin desplazamiento horizontal ---- */
+  @media (max-width: 720px) {
+    .table-wrap { overflow: visible; background: transparent; border: none; box-shadow: none; }
+    table.cost-table, table.cost-table tbody { display: block; min-width: 0; width: 100%; }
+    table.cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.cost-table tr {
+      display: block;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    table.cost-table td {
+      display: block;
+      padding: .7rem 1rem .75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    table.cost-table td:first-child {
+      background: var(--olive);
+      color: #FAF7F2;
+      border-bottom: none;
+    }
+    table.cost-table td:first-child strong,
+    table.cost-table td:first-child em { color: #FAF7F2; }
+    table.cost-table td:first-child .muted { color: rgba(250, 247, 242, 0.78); }
+    table.cost-table td:not(:first-child)::before {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: .2rem;
+    }
+    table.cost-table td:nth-child(2)::before { content: "Contratación a 1 año (12 meses)"; }
+    table.cost-table td:nth-child(3)::before { content: "Contratación a 2 años (24 meses)"; }
+    table.cost-table td:nth-child(4)::before { content: "Renovación anual fija (Año 3+)"; }
+    table.cost-table tbody tr td:last-child { border-bottom: none; }
+    table.cost-table tbody tr.total-row { border-color: var(--gold); }
+    table.cost-table tbody tr.total-row td:first-child { background: var(--olive-dark); }
+    table.cost-table tbody tr.total-row td { background: var(--sand); border-top: none; }
   }
 </style>
 </head>
 <body>
+
+<div class="doc-topbar">Puerto Escondido, Oaxaca · Atención en español e inglés · Valoración médica previa</div>
+
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <div class="brand" aria-label="Sora Medical Care">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="#6E7B68" stroke-width="1.4"/>
+        <path d="M12 22C12 16.8 15.8 13 20 13C24.2 13 28 16.8 28 22" stroke="#6E7B68" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M14.5 25.5C16.2 27 18 27.6 20 27.6C22 27.6 23.8 27 25.5 25.5" stroke="#B89F74" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="20" cy="20.5" r="2.2" fill="#5B7387"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Sora</span>
+        <span class="brand-sub">Medical Care</span>
+      </span>
+    </div>
+    <span class="doc-header-label">Propuesta · Setup de Activos Digitales</span>
+  </div>
+</header>
+
+<section class="doc-cover">
+  <div class="doc-cover-inner">
+    <span class="doc-eyebrow">Sora Medical Care · Puerto Escondido, Oaxaca</span>
+    <h1>Setup de Activos Digitales</h1>
+    <p class="subtitle">Sora Medical Care · Puerto Escondido · Cámara hiperbárica, medicina regenerativa y medical concierge</p>
+  </div>
+</section>
+
 <main>
 
-<h1>Setup de Activos Digitales</h1>
-<p class="subtitle">Sora Medical Care · Puerto Escondido · Cámara hiperbárica, medicina regenerativa y medical concierge</p>
+
+
 
 <p><strong>Sora Medical Care</strong> ya está constituida formalmente en México y la marca está en trámite ante el IMPI, pero todavía no tiene activos digitales propios. Este documento ordena todo lo que se necesita para empezar desde cero: cómo se va a ver y encontrar la clínica en internet, cómo van a llegar los pacientes —tanto residentes de Puerto Escondido como visitantes nacionales y extranjeros—, cómo se van a medir los resultados y cómo se van a atender esas consultas. Al final se detalla el estimado de costos fijos de infraestructura y la Fase 2, que se cotiza por separado.</p>
 
@@ -383,5 +743,6 @@
 </section>
 
 </main>
+<footer class="doc-footer">Sora Medical Care · Puerto Escondido, Oaxaca</footer>
 </body>
 </html>
